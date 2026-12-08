@@ -1,5 +1,6 @@
 @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap');
 :root {
+  color-scheme:light;
   --forest:#103e2f;
   --forest2:#092b20;
   --lime:#b2df6c;
@@ -61,10 +62,16 @@ button:focus-visible,a:focus-visible {
   color:#53873f
 }
 
+.brand {
+  display:inline-flex;
+  align-items:center
+}
+
 .brand-mark {
-  font-size:26px;
-  margin-right:4px;
-  color:#7cb43e
+  width:34px;
+  height:34px;
+  margin-right:8px;
+  border-radius:9px
 }
 
 .header-tag,.eyebrow,.nav-caption {
@@ -736,7 +743,7 @@ h1 em {
   gap:23px;
   align-items:center;
   margin-left:auto;
-  margin-right:28px
+  margin-right:18px
 }
 
 .site-nav a {
@@ -749,6 +756,32 @@ h1 em {
 
 .site-nav a:hover {
   color:#14673d
+}
+
+.site-theme-toggle {
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:7px;
+  flex:none;
+  min-height:40px;
+  padding:0 12px;
+  border:1px solid var(--border);
+  border-radius:12px;
+  background:transparent;
+  color:var(--forest);
+  font-size:12px;
+  font-weight:800;
+  white-space:nowrap
+}
+
+.site-theme-toggle svg {
+  width:18px;
+  height:18px
+}
+
+.site-theme-toggle:hover {
+  background:var(--mist)
 }
 
 .welcome {
@@ -1096,15 +1129,17 @@ h1 em {
   }
 }
 
-@media(max-width:620px) {
+@media(max-width:800px) {
   .site-header {
+    display:grid;
+    grid-template-columns:1fr auto;
     height:auto;
     padding:12px 20px;
-    flex-direction:column;
-    align-items:flex-start;
-    gap:6px
+    gap:6px 12px
   }
   .site-nav {
+    grid-column:1 / -1;
+    grid-row:2;
     flex-wrap:wrap;
     gap:0 12px;
     margin:0
@@ -1114,6 +1149,9 @@ h1 em {
     align-items:center;
     min-height:36px
   }
+}
+
+@media(max-width:620px) {
   .team-grid {
     grid-template-columns:minmax(0,1fr)
   }
@@ -1149,5 +1187,208 @@ h1 em {
   .preview-hint {
     margin-left:auto;
     margin-right:auto
+  }
+}
+
+/* Download block: the one thing a visitor with a phone in hand needs. */
+.nav-download {
+  background:#103e2f;
+  color:#fff !important;
+  padding:7px 13px;
+  border-radius:9px
+}
+
+.download-section {
+  max-width:1210px;
+  margin:0 auto;
+  padding:75px 26px
+}
+
+.download-section [hidden] {
+  display:none
+}
+
+.download-card {
+  background:#edf4e8;
+  border:1px solid #e3ebde;
+  border-radius:28px;
+  padding:44px
+}
+
+.download-main {
+  max-width:790px
+}
+
+.download-main h2 {
+  font-size:clamp(30px,3.2vw,46px);
+  line-height:1.17;
+  letter-spacing:-1.4px;
+  color:#103e2f;
+  margin:13px 0 10px
+}
+
+.download-lead {
+  color:#4f6455;
+  line-height:1.7;
+  font-size:16px;
+  margin:0 0 26px
+}
+
+.download-actions {
+  display:flex;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:14px 20px
+}
+
+.cta-download {
+  display:inline-flex;
+  align-items:center;
+  gap:12px;
+  background:#103e2f;
+  color:#fff;
+  text-decoration:none;
+  font-weight:800;
+  font-size:16px;
+  padding:17px 26px;
+  border-radius:14px
+}
+
+.cta-download:hover {
+  background:#205842
+}
+
+.cta-download svg {
+  width:22px;
+  height:22px;
+  fill:none;
+  stroke:var(--lime);
+  stroke-width:2.2;
+  stroke-linecap:round;
+  stroke-linejoin:round
+}
+
+.download-meta {
+  font-size:13px;
+  color:#5f6e63
+}
+
+.ios-note {
+  background:#fff;
+  border:1px solid #e3ebde;
+  border-radius:14px;
+  padding:14px 16px;
+  color:#3f5246;
+  line-height:1.6;
+  margin:0
+}
+
+.install-steps {
+  list-style:decimal;
+  padding-inline-start:1.5rem;
+  margin:32px 0 0;
+  display:grid;
+  gap:14px
+}
+
+.install-steps li {
+  color:#3f5246;
+  line-height:1.6;
+  font-size:14px
+}
+
+.install-steps li::marker {
+  font-weight:800
+}
+
+.install-steps strong {
+  color:#103e2f
+}
+
+.footer-links {
+  display:flex;
+  flex-wrap:wrap;
+  gap:6px 18px
+}
+
+.footer-links a {
+  color:inherit
+}
+
+@media(max-width:900px) {
+  .download-section {
+    padding:55px 25px
+  }
+  .download-card {
+    padding:30px 22px
+  }
+}
+
+:root[data-site-theme="dark"] {
+  color-scheme:dark;
+  --forest:#a9dfb4;
+  --mist:#213129;
+  --ink:#e7efe8;
+  --muted:#b3c2b7;
+  --border:#36473c;
+  --site-bg:#101713;
+  --site-surface:#18251d;
+  --site-raised:#1d2c23;
+  --site-accent:#b2df83;
+  --site-on-accent:#13281a
+}
+
+[data-site-theme="dark"] body { background:var(--site-bg) }
+
+[data-site-theme="dark"] :is(.site-header,.team-member,.ios-note) {
+  background:var(--site-surface);
+  border-color:var(--border)
+}
+
+[data-site-theme="dark"] :is(.cap-card,.download-card) {
+  background:var(--site-raised);
+  border-color:var(--border)
+}
+
+[data-site-theme="dark"] :is(.welcome h1,.section-heading h2,.process-section h2,.cap-card h3,.steps h3,.download-main h2,.install-steps strong) {
+  color:var(--ink)
+}
+
+[data-site-theme="dark"] :is(.welcome-copy>p,.section-heading>p,.team-member ul,.cap-card p,.steps p,.download-lead,.download-meta,.install-steps li,.ios-note,.site-footer,.site-nav a) {
+  color:var(--muted)
+}
+
+[data-site-theme="dark"] :is(.brand span:last-child,.welcome h1 em,.welcome-kicker,.section-kicker,.team-role,.cap-card>span,.step-num,.cta-text,.site-nav a:hover) {
+  color:var(--site-accent)
+}
+
+[data-site-theme="dark"] .team-member li::marker { color:var(--site-accent) }
+[data-site-theme="dark"] .cap-icon { background:#294636; color:var(--forest) }
+[data-site-theme="dark"] .layout { background:linear-gradient(125deg,#142c22,#1a3b2b) }
+[data-site-theme="dark"] .intro-showcase { background:#193d2d }
+
+[data-site-theme="dark"] :is(.cta-primary,.cta-download,.site-nav .nav-download) {
+  background:var(--site-accent);
+  color:var(--site-on-accent) !important
+}
+
+[data-site-theme="dark"] :is(.cta-primary,.cta-download,.site-nav .nav-download):hover { background:#c5ed9c }
+[data-site-theme="dark"] .cta-download svg { stroke:currentColor }
+
+@media(max-width:430px) {
+  .download-section {
+    padding:45px 16px
+  }
+  .cta-download {
+    width:100%;
+    justify-content:center
+  }
+}
+
+@media(max-width:620px) {
+  .nav-download {
+    min-height:30px !important;
+    padding:4px 12px;
+    margin-left:2px
   }
 }

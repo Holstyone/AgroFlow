@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Polityka prywatności · AgroFlow</title>
+<link href="favicon.svg" rel="icon" type="image/svg+xml"/>
+<script src="theme.js"></script>
+<style>
+  :root { color-scheme: light; --bg: #f6f8f4; --card: #ffffff; --text: #1b2a20; --muted: #536157; --accent: #1f5c3a; --line: #dfe6dc; }
+  :root[data-site-theme="dark"] { color-scheme: dark; --bg: #121613; --card: #1b211c; --text: #e4ece5; --muted: #a8b5aa; --accent: #9fd8a9; --line: #2c352e; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  main { max-width: 760px; margin: 0 auto; padding: 24px 16px 48px; }
+  h1 { font-size: 1.7rem; margin: 0 0 4px; color: var(--accent); }
+  h2 { font-size: 1.15rem; margin: 28px 0 8px; }
+  p, li { color: var(--text); }
+  .muted { color: var(--muted); font-size: .92rem; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 14px 16px; margin: 14px 0; }
+  ul { padding-left: 1.2rem; }
+  li { margin: 4px 0; }
+  a { color: var(--accent); }
+  table { width: 100%; border-collapse: collapse; font-size: .94rem; }
+  th, td { text-align: left; vertical-align: top; padding: 8px 6px; border-bottom: 1px solid var(--line); }
+  th { color: var(--muted); font-weight: 600; }
+</style>
+</head>
+<body>
+<main>
+  <p><a href="./">← Strona AgroFlow</a></p>
+  <h1>Polityka prywatności</h1>
+  <p class="muted">Aplikacja AgroFlow · obowiązuje od 1 grudnia 2026 r.</p>
+
+  <div class="card">
+    <strong>W skrócie:</strong> AgroFlow działa bez konta i trzyma dane na Twoim telefonie.
+    Jeśli sam założysz konto, kopia danych gospodarstwa (bez zdjęć) trafia do chmury Google Firebase w Warszawie,
+    abyś mógł ją odzyskać na innym telefonie. Nie sprzedajemy danych, nie pokazujemy reklam i nie używamy analityki.
+  </div>
+
+  <h2>1. Kto jest administratorem danych</h2>
+  <p>Administratorem danych osobowych jest autor aplikacji AgroFlow — projektu studenckiego.
+  W sprawach prywatności skontaktuj się z autorem przez adres e-mail podany na stronie pobierania aplikacji.</p>
+
+  <h2>2. Jakie dane przetwarzamy i po co</h2>
+  <table>
+    <tr><th>Dane</th><th>Gdzie</th><th>Cel</th></tr>
+    <tr><td>Pola, prace, magazyn, technika, zbiory, ustawienia, notatki</td><td>Na Twoim telefonie</td><td>Działanie aplikacji: planowanie prac, ewidencja zabiegów, raporty.</td></tr>
+    <tr><td>Zdjęcia z pola</td><td>Tylko na Twoim telefonie</td><td>Dziennik zdjęć pola. Zdjęcia nie są wysyłane do chmury.</td></tr>
+    <tr><td>Adres e-mail, imię (z konta Google) i identyfikator konta</td><td>Google Firebase Authentication</td><td>Logowanie do konta AgroFlow — tylko jeśli je założysz.</td></tr>
+    <tr><td>Kopia danych gospodarstwa (jak w pierwszym wierszu, bez zdjęć)</td><td>Google Cloud Firestore, region Warszawa (europe-central2)</td><td>Kopia zapasowa i przywracanie danych na nowym telefonie — tylko po zalogowaniu.</td></tr>
+    <tr><td>Położenie gospodarstwa (miejscowość lub współrzędne)</td><td>Na telefonie; współrzędne są wysyłane do serwisu pogodowego</td><td>Prognoza pogody i dobre dni na oprysk.</td></tr>
+  </table>
+  <p>W kopii danych mogą być imiona i nazwiska osób wykonujących zabiegi, jeśli je wpiszesz (np. w ewidencji zabiegów).
+  Wpisując dane innych osób, dbaj o to, aby miały o tym wiedzę.</p>
+
+  <h2>3. Podstawa prawna</h2>
+  <ul>
+    <li>Konto i kopia w chmurze — wykonanie usługi, o którą prosisz (art. 6 ust. 1 lit. b RODO).</li>
+    <li>Prognoza pogody i wyszukiwanie miejsc — wykonanie usługi (art. 6 ust. 1 lit. b RODO).</li>
+    <li>Bezpieczeństwo konta i zapobieganie nadużyciom — prawnie uzasadniony interes (art. 6 ust. 1 lit. f RODO).</li>
+  </ul>
+
+  <h2>4. Komu dane są przekazywane</h2>
+  <ul>
+    <li><strong>Google Ireland Ltd. / Google LLC</strong> (Firebase Authentication, Cloud Firestore, logowanie przez Google) — dostawca usług przetwarzający dane w naszym imieniu. Dane bazy są przechowywane w Warszawie; usługi logowania Google mogą przetwarzać dane także poza EOG na podstawie standardowych klauzul umownych.</li>
+    <li><strong>Open-Meteo</strong> (prognoza pogody, wyszukiwanie miejscowości) — otrzymuje współrzędne lub nazwę miejscowości, bez danych konta.</li>
+    <li><strong>OpenStreetMap</strong> (mapa i wyszukiwanie adresów przy wyznaczaniu granic pola) — otrzymuje fragmenty mapy, o które prosi aplikacja, i wpisany adres.</li>
+    <li><strong>Usługa lokalizacji telefonu</strong> — gdy użyjesz przycisku „Użyj mojej lokalizacji”, telefon może ustalić nazwę miejscowości przez usługę geokodowania systemu Android.</li>
+  </ul>
+  <p>Nie sprzedajemy danych i nie przekazujemy ich do celów reklamowych.</p>
+
+  <h2>5. Jak długo przechowujemy dane</h2>
+  <ul>
+    <li>Dane na telefonie — dopóki ich nie usuniesz lub nie odinstalujesz aplikacji.</li>
+    <li>Konto i kopia w chmurze — do usunięcia konta. Przycisk „Usuń konto” w Ustawieniach usuwa konto i kopię w chmurze od razu; dane na telefonie zostają.</li>
+  </ul>
+
+  <h2>6. Twoje prawa</h2>
+  <p>Masz prawo do dostępu do danych, ich sprostowania, usunięcia, ograniczenia przetwarzania, przeniesienia danych
+  oraz sprzeciwu. Większość z nich zrealizujesz sam w aplikacji: edycja danych, „Kopia zapasowa” (plik z Twoimi danymi),
+  „Usuń konto”. W pozostałych sprawach napisz na adres z punktu 1.
+  Masz też prawo wnieść skargę do Prezesa Urzędu Ochrony Danych Osobowych (ul. Stawki 2, 00-193 Warszawa, uodo.gov.pl).</p>
+
+  <h2>7. Bezpieczeństwo</h2>
+  <p>Połączenia z chmurą są szyfrowane. Reguły bazy danych pozwalają każdemu zalogowanemu użytkownikowi czytać i zapisywać
+  wyłącznie własne dane. Hasła do kont e-mail przechowuje Google Firebase w postaci zabezpieczonej — aplikacja ich nie widzi.</p>
+
+  <h2>8. Dzieci</h2>
+  <p>Aplikacja jest przeznaczona dla rolników i nie jest kierowana do dzieci poniżej 16 lat.</p>
+
+  <h2>9. Zmiany</h2>
+  <p>Jeśli zmienimy tę politykę, nowa wersja pojawi się w aplikacji i na tej stronie z nową datą.</p>
+</main>
+</body>
+</html>

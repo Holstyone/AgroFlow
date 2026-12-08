@@ -8,15 +8,16 @@
     <title>
       AgroFlow — gospodarstwo pod kontrolą
     </title>
+    <script src="theme.js"></script>
+    <link href="favicon.svg" rel="icon" type="image/svg+xml"/>
+    <link href="logo.png" rel="apple-touch-icon"/>
     <link href="style.css" rel="stylesheet"/>
     <link href="phone.css" rel="stylesheet"/>
   </head>
   <body id="top">
     <header class="site-header">
       <a class="brand" href="#top">
-        <span class="brand-mark">
-          ✳
-        </span>
+        <img alt="" class="brand-mark" height="34" src="favicon.svg" width="34"/>
         Agro
         <span>
           Flow
@@ -38,7 +39,11 @@
         <a href="#preview">
           Podgląd
         </a>
+        <a class="nav-download" href="#download">
+          Pobierz
+        </a>
       </nav>
+      <button class="site-theme-toggle" type="button" data-theme-toggle="site" aria-label="Włącz ciemny motyw strony"></button>
     </header>
     <main>
       <section aria-labelledby="welcome-title" class="welcome" id="about">
@@ -59,16 +64,16 @@
             Od pierwszego pola po raport sezonu — AgroFlow pomaga uporządkować prace rolnicze, kontrolować zapasy i śledzić postęp. Informacje o uprawach, zadaniach, technice i materiałach są dostępne w jednym miejscu.
           </p>
           <div class="welcome-actions">
-            <a class="cta-primary" href="#preview">
+            <a class="cta-primary" href="#download">
+              Pobierz na Androida
+              <span aria-hidden="true">
+                ↓
+              </span>
+            </a>
+            <a class="cta-text" href="#preview">
               Przeglądaj aplikację
               <span aria-hidden="true">
                 ↗
-              </span>
-            </a>
-            <a class="cta-text" href="#process">
-              Zobacz, jak to działa
-              <span aria-hidden="true">
-                ↓
               </span>
             </a>
           </div>
@@ -103,7 +108,7 @@
                 Pola i uprawy
               </strong>
               <p>
-                Powierzchnie, strefy, zdjęcia i analizy.
+                Powierzchnie, strefy, zdjęcia i plan sezonu.
               </p>
             </div>
           </div>
@@ -274,13 +279,13 @@
               </svg>
             </div>
             <h3>
-              Analiza zdjęć
+              Dziennik zdjęć
             </h3>
             <p>
-              Dodaj zdjęcie pola i przejdź przez etapy przygotowania analizy, w tym wskazanie badanego obszaru. Wyniki wspierają ocenę stanu uprawy.
+              Rób zdjęcia przy obchodach pola: wschody, stan po zimie, chwasty, skutki zabiegu. Data zapisuje się sama, a zdjęcie przypiszesz do całego pola lub strefy.
             </p>
             <span>
-              ZDJĘCIA I OBSZARY
+              ZDJĘCIA I NOTATKI
             </span>
           </article>
           <article class="cap-card">
@@ -383,6 +388,62 @@
             </p>
             <span>
               WYNIKI I KOSZTY
+            </span>
+          </article>
+          <article class="cap-card">
+            <div class="cap-icon">
+              <svg aria-hidden="true" viewbox="0 0 24 24">
+                <path d="M7 3.5h7l4 4V20a.5.5 0 0 1-.5.5h-10A1.5 1.5 0 0 1 6 19V5a1.5 1.5 0 0 1 1-1.5z"></path>
+                <path d="M14 3.5V8h4"></path>
+                <path d="M9 12.5l2 2 4-4"></path>
+                <path d="M9 17.5h6"></path>
+              </svg>
+            </div>
+            <h3>
+              Ewidencja zabiegów
+            </h3>
+            <p>
+              Każdy wykonany oprysk i nawożenie trafia do ewidencji sam: data, pole, środek, dawka, pogoda i operator. Gotowe zestawienie do kontroli zapiszesz jako PDF.
+            </p>
+            <span>
+              DOKUMENTACJA
+            </span>
+          </article>
+          <article class="cap-card">
+            <div class="cap-icon">
+              <svg aria-hidden="true" viewbox="0 0 24 24">
+                <path d="M7 16.5a4 4 0 1 1 .9-7.9A5.5 5.5 0 0 1 18.5 10a3.25 3.25 0 0 1-.5 6.5z"></path>
+                <path d="M9 19.5l-1 1.5"></path>
+                <path d="M13 19.5l-1 1.5"></path>
+                <path d="M17 19.5l-1 1.5"></path>
+              </svg>
+            </div>
+            <h3>
+              Pogoda i rejestr środków
+            </h3>
+            <p>
+              Prognoza dla Twojej miejscowości wskazuje dni dobre na oprysk i ostrzega przed mrozem, deszczem i wiatrem. Środki ochrony dobierzesz z oficjalnego rejestru MRiRW.
+            </p>
+            <span>
+              DECYZJE W POLU
+            </span>
+          </article>
+          <article class="cap-card">
+            <div class="cap-icon">
+              <svg aria-hidden="true" viewbox="0 0 24 24">
+                <path d="M7 18.5a4 4 0 1 1 .9-7.9A5.5 5.5 0 0 1 18.5 12a3.25 3.25 0 0 1-.5 6.5z"></path>
+                <path d="M12 16.5v-5"></path>
+                <path d="M9.75 13.5L12 11.25l2.25 2.25"></path>
+              </svg>
+            </div>
+            <h3>
+              Konto i kopia w chmurze
+            </h3>
+            <p>
+              Aplikacja działa bez konta i bez internetu w polu. Jeśli chcesz, zaloguj się przez Google lub e-mail — dane same zapiszą się w chmurze i wrócą na nowym telefonie.
+            </p>
+            <span>
+              BEZPIECZNE DANE
             </span>
           </article>
         </div>
@@ -489,16 +550,64 @@
           </div>
         </section>
       </section>
+      <section aria-labelledby="download-title" class="download-section" id="download">
+        <div class="download-card">
+          <div class="download-main">
+            <div class="section-kicker">
+              POBIERZ APLIKACJĘ
+            </div>
+            <h2 id="download-title">
+              AgroFlow na Twoim telefonie.
+            </h2>
+            <p class="download-lead">
+              Bezpłatna aplikacja na Androida. Działa bez konta i bez internetu w polu.
+            </p>
+            <div class="download-actions" id="download-actions">
+              <a class="cta-download" download="AgroFlow.apk" href="AgroFlow.apk">
+                <svg aria-hidden="true" viewbox="0 0 24 24">
+                  <path d="M12 4v11"></path>
+                  <path d="M7.5 10.5L12 15l4.5-4.5"></path>
+                  <path d="M5 19.5h14"></path>
+                </svg>
+                Pobierz na Androida
+              </a>
+              <span class="download-meta">
+                Wersja 1.0.0 · 4,9 MB · Android 8.0 lub nowszy
+              </span>
+            </div>
+            <p class="ios-note" hidden id="ios-note">
+              Masz iPhone’a? AgroFlow działa na telefonach z Androidem. Możesz poznać aplikację w podglądzie powyżej.
+            </p>
+            <ol class="install-steps" id="install-steps">
+              <li>
+                <strong>Pobierz plik</strong>
+                AgroFlow.apk przyciskiem powyżej.
+              </li>
+              <li>
+                <strong>Otwórz pobrany plik.</strong>
+                Jeśli telefon zapyta, zezwól przeglądarce na instalowanie aplikacji („Zezwalaj z tego źródła”).
+              </li>
+              <li>
+                <strong>Zainstaluj.</strong>
+                Jeśli pojawi się ostrzeżenie Play Protect, wybierz „Więcej szczegółów” → „Zainstaluj mimo to”. Telefon pyta, bo aplikacja nie pochodzi ze Sklepu Play.
+              </li>
+            </ol>
+          </div>
+        </div>
+      </section>
     </main>
     <footer class="site-footer">
       <span>
-        © 2026 AgroFlow
+        © 2026 AgroFlow · projekt studencki
       </span>
-      <span>
-        Projekt aplikacji Android · prezentacja funkcji
+      <span class="footer-links">
+        <a href="polityka-prywatnosci.html">Polityka prywatności</a>
+        <a href="mailto:KONTAKT_EMAIL">Kontakt: KONTAKT_EMAIL</a>
       </span>
     </footer>
     <script src="script.js">
+    </script>
+    <script src="download.js">
     </script>
   </body>
 </html>

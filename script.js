@@ -1,12 +1,12 @@
 const $=(id)=>document.getElementById(id);
-const screens=[['start','Start'],['fields','Pola'],['analysis','Analiza pola'],['measure','Pomiar pola'],['plan','Plan'],['planning','Planowanie pracy'],['calendar','Kalendarz prac'],['inventory','Magazyn'],['shopping','Lista zakupów'],['machines','Park maszyn'],['report','Raport sezonu']];
+const screens=[['start','Start'],['fields','Pola'],['photos','Zdjęcia z pola'],['measure','Pomiar pola'],['plan','Plan'],['planning','Planowanie pracy'],['calendar','Kalendarz prac'],['inventory','Magazyn'],['shopping','Lista zakupów'],['machines','Park maszyn'],['report','Raport sezonu']];
 const screenDescriptions= {
   start: {
     title:'Twój dzień pod kontrolą',description:'Na ekranie głównym szybko zobaczysz najważniejsze zadania, pilne terminy i kolejne kroki uprawy. Bez szukania informacji w kilku miejscach.',tags:['Plan dnia','Pilne zadania','Pogoda']
   },  fields: {
-    title:'Wszystkie pola w jednym miejscu',description:'Przeglądaj zapisane pola, sprawdzaj uprawy i powierzchnie oraz przechodź bezpośrednio do analizy lub planowania zabiegów.',tags:['Lista pól','Uprawy','Strefy']
-  },  analysis: {
-    title:'Analiza zdjęcia pola',description:'Dodaj zdjęcie, wybierz uprawę i uzupełnij informacje o polu. Kolejne kroki pomagają zaznaczyć obszar do analizy.',tags:['Zdjęcia','Dane pola','Analiza']
+    title:'Wszystkie pola w jednym miejscu',description:'Przeglądaj zapisane pola, sprawdzaj uprawy i powierzchnie oraz przechodź od razu do planowania zabiegów lub dziennika zdjęć.',tags:['Lista pól','Uprawy','Strefy']
+  },  photos: {
+    title:'Dziennik zdjęć pola',description:'Zrób zdjęcie przy obchodzie pola i przypisz je do całego pola albo strefy. Data zapisuje się sama, a historia zdjęć pokazuje, jak zmienia się uprawa.',tags:['Zdjęcia','Strefy','Historia pola']
   },  measure: {
     title:'Wyznacz granice pola',description:'Wskaż kolejne punkty na mapie, aby określić granicę działki i obliczyć jej powierzchnię. Punkty można poprawić przed zapisaniem.',tags:['Mapa','Punkty granicy','Powierzchnia']
   },  plan: {
@@ -30,8 +30,9 @@ const tabs = [
   ['plan', 'assignment', 'Plan'], ['inventory', 'inventory', 'Magazyn']
 ];
 const titles = {
-  analysis: 'Nowa analiza pola', measure: 'Pomiar pola', planning: 'Planowanie pracy',
-  calendar: 'Kalendarz prac', shopping: 'Lista zakupów', machines: '', report: 'Raport sezonu'
+  photos: 'Paszport pola', measure: 'Pomiar pola', planning: 'Planowanie pracy',
+  calendar: 'Kalendarz prac', shopping: 'Lista zakupów', machines: '', report: 'Raport sezonu',
+  'field-editor': 'Nowe pole'
 };
 
 // Landscape and Engineering are Google Material Icons. See assets/material-icons-LICENSE.txt.
@@ -77,6 +78,10 @@ const icons = {
   edit: 'M3 17.25V21h3.75L17.81 9.94l-3.75-3.75ZM20.71 7.04a1 1 0 0 0 0-1.41l-2.34-2.34a1 1 0 0 0-1.41 0l-1.83 1.83 3.75 3.75z',
   delete: 'M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6zm2-10h8v10H8zm7.5-5-1-1h-5l-1 1H5v2h14V4z',
   photo: 'M18 20H4V6h9V4H4a2 2 0 0 0-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2v-9h-2Zm-8-7-3 4h10l-4-5-2.5 3ZM22 4h-3V1h-2v3h-3v2h3v3h2V6h3z',
+  camera: 'M12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6Zm8-4h-3.17L15 3H9L7.17 5H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2Zm-8 12a5 5 0 1 1 0-10 5 5 0 0 1 0 10Z',
+  gallery: 'M22 16V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2ZM11 12l2 2.5 3-3.5 4 5H8l3-4ZM2 6v14a2 2 0 0 0 2 2h14v-2H4V6H2Z',
+  more: 'M12 8a2 2 0 1 0 0-4 2 2 0 0 0 0 4Zm0 6a2 2 0 1 0 0-4 2 2 0 0 0 0 4Zm0 6a2 2 0 1 0 0-4 2 2 0 0 0 0 4Z',
+  undo: 'M12.5 8c-2.65 0-5.05 1-6.9 2.6L2 7v9h9l-3.6-3.6a7.9 7.9 0 0 1 5.1-1.9c3.4 0 6.3 2.2 7.4 5.2l2.4-.8A10.4 10.4 0 0 0 12.5 8Z',
   search: 'M15.5 14h-.79l-.28-.27A6.47 6.47 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 5L20.5 19zm-6 0a4.5 4.5 0 1 1 0-9 4.5 4.5 0 0 1 0 9Z',
   pin: 'M13 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7Zm4 8h-3v3h-2v-3H9V8h3V5h2v3h3Z',
   locate: 'M11 2h2v2.06A8 8 0 0 1 19.94 11H22v2h-2.06A8 8 0 0 1 13 19.94V22h-2v-2.06A8 8 0 0 1 4.06 13H2v-2h2.06A8 8 0 0 1 11 4.06zm1 4a6 6 0 1 0 0 12 6 6 0 0 0 0-12zm0 2a4 4 0 1 1 0 8 4 4 0 0 1 0-8z',
@@ -128,7 +133,10 @@ const mapOrigin = [
 ];
 let mapCenter = [...mapOrigin];
 let mapZoom = baseZoom;
-let photoUrl = '';
+const fieldPhotos = new Map();
+let fieldDraft;
+let passportTab = 0;
+let pendingPhoto = '';
 let plannedDate = '2026-11-15';
 let toastTimer;
 
@@ -171,7 +179,7 @@ function priority(title, body, symbol, target, urgent = false, neutral = false) 
     (neutral ? ' neutral' : '') + '" data-go="' + target + '">' + boxIcon(symbol, '', 21) +
     '<span class="a-column a-grow"><span class="a-row a-priority-title">' + title +
     (urgent ? '<small>TERAZ</small>' : '') + '</span><span class="a-priority-body">' + body +
-    '</span></span>' + icon('calendar', 18) + '</button>';
+    '</span></span>' + (target === 'planning' ? '<small>Przygotuj</small>' : icon('right', 20)) + '</button>';
 }
 
 function start() {
@@ -189,44 +197,105 @@ function start() {
 
 function fields() {
   return hero('Moje pola', 'Zapisane pola: ' + fieldData.length, 'landscape',
-    go('Dodaj pole', 'measure', 'lime', 'add')) +
-    fieldData.map((field, index) => card(
+    button('Dodaj pole', 'data-action="new-field"', 'lime', 'add')) +
+    fieldData.map((field, index) => {
+      const recent = fieldPhotos.get(field)?.[0];
+      return card(
       '<div class="a-row a-field-heading">' + boxIcon('eco', 'solid') +
       '<button type="button" class="a-field-name a-column a-grow" data-action="field-passport" data-value="' + index + '">' +
       '<span class="a-title-large">' + field.name + '</span><span class="a-muted">' + field.crop + ' · ' + field.area +
       ' ha</span><span class="a-label a-green">Otwórz paszport pola</span></button>' +
       iconButton('Edytuj pole', 'edit', 'data-action="edit-field" data-value="' + index + '"', 'quiet') +
       iconButton('Usuń pole', 'delete', 'data-action="delete-field" data-value="' + index + '"', 'danger') + '</div>' +
+      (recent ? '<button type="button" class="a-row a-field-photo" data-action="field-passport" data-value="' + index +
+        '"><img src="' + recent.url + '" alt="">' + rowText('Ostatnie zdjęcie', recent.date, 'a-small') + icon('right') + '</button>' : '') +
       (field.work ? '<div class="a-stack compact"><div class="a-row a-spread a-label"><span>Aktywne prace: 1</span>' +
         '<span class="a-green">' + field.progress + '%</span></div>' + meter(field.progress) + '</div>' : '') +
-      '<div class="a-grid">' + button('Analizuj', 'data-go="analysis" data-field="' + index + '"', 'field-cta') +
-      button('Zaplanuj pracę', 'data-go="planning" data-field="' + index + '"', 'tonal field-cta') + '</div>',
-    'a-stack field-card')).join('');
+      '<div class="a-grid">' + button('Zaplanuj pracę', 'data-go="planning" data-field="' + index + '"', 'field-cta') +
+      button('Dodaj zdjęcie', 'data-go="photos" data-field="' + index + '"', 'tonal field-cta') + '</div>',
+      'a-stack field-card');
+    }).join('');
+}
+
+function fieldEditor() {
+  const { field, step, measured, sown } = fieldDraft;
+  const cropOptions = ['Pszenica', 'Kukurydza', 'Ziemniaki', 'Rzepak', 'Jęczmień', 'Inna uprawa'];
+  return '<p class="a-label a-green">Krok ' + (step + 1) + ' z 2</p>' +
+    '<div class="a-row a-editor-intro">' + boxIcon('landscape', 'solid') +
+    rowText(field ? 'Zaktualizuj dane pola' : 'Utwórz kartę pola', 'Na podstawie pola przygotujemy plan prac na sezon.') + '</div>' +
+    (step === 0 ? card(fieldInput('Nazwa pola', 'id="field-draft-name" maxlength="80"', 'landscape') +
+      '<label class="a-input"><span>Uprawa domyślna</span><select id="field-draft-crop">' +
+      cropOptions.map(crop => '<option' + (crop === fieldDraft.crop ? ' selected' : '') + '>' + crop + '</option>').join('') + '</select>' +
+      icon('down', 20) + '</label>' + (field ? '' : '<div class="a-stack compact"><strong class="a-label">Czy pole jest już obsiane?</strong>' +
+      '<div class="a-row">' + chip('Jeszcze nie', 'sown', 'no', !sown) + chip('Tak, już rośnie', 'sown', 'yes', sown) +
+      '</div></div>') + fieldInput('Całkowita powierzchnia pola (ha)', 'id="field-draft-area" inputmode="decimal" maxlength="12"') +
+      '<label class="a-input"><span>Notatki (opcjonalnie)</span><textarea rows="3" maxlength="500" id="field-draft-notes"></textarea></label>',
+    'a-stack a-editor-card') + card('<div class="a-row">' + boxIcon('locate') +
+      rowText('Pomiar granicy pola', measured ? 'Kontur GPS jest zapisany. Możesz go otworzyć i poprawić.' :
+        'Opcjonalnie zmierz pole punktami GPS i oblicz powierzchnię automatycznie.') + '</div>' +
+      go(measured ? 'Otwórz i popraw granicę' : 'Rozpocznij pomiar GPS', 'measure'), 'a-stack a-editor-card') :
+      card(section('Mapa stref pola') + '<p class="a-green a-label">3 wiersze · 4 kolumny · 12 stref</p>' +
+      '<h3 class="a-title-medium">Podział pola</h3><div class="a-zone-grid a-editor-zones">' +
+      Array.from({ length: 12 }, (_, index) => '<span class="a-label">Strefa ' + (index + 1) + '</span>').join('') +
+      '</div>', 'a-stack a-editor-card'));
+}
+
+function openFieldEditor(field = null) {
+  fieldDraft = { field, step: 0, name: field?.name || '', crop: field?.crop || 'Pszenica', area: field?.area || '', notes: '', measured: false, sown: false };
+  points = [];
+  navigate('field-editor');
+}
+
+function fieldDraftValid() {
+  const area = Number(fieldDraft.area.replace(/\s/g, '').replace(',', '.'));
+  return fieldDraft.name.trim() !== '' && Number.isFinite(area) && area > 0;
 }
 
 const stepProgress = () => '<div class="a-step-progress"><span></span><span></span><span></span></div>';
 const dateLabel = new Intl.DateTimeFormat('pl-PL', { dateStyle: 'long', timeZone: 'UTC' });
 
-function analysis() {
-  const cropOptions = ['Pszenica', 'Kukurydza', 'Ziemniaki', 'Rzepak', 'Inna uprawa'];
-  return '<div class="a-hero a-setup-hero">' + stepProgress() + '<span class="a-label">Krok 1 z 3 · Przygotowanie</span>' +
-    '<h3 class="a-headline-small">Zdjęcie i dane pola</h3><p>W następnym kroku zaznaczysz obszar na zdjęciu.</p></div>' +
-    '<button type="button" class="a-card a-card-button a-row" data-action="field-picker">' + boxIcon('landscape') +
-    '<span class="a-column a-grow"><small class="a-muted">Zapisane pole</small><strong class="a-title-medium">' +
-    chosenField.name + '</strong></span>' + icon('down') + '</button>' +
-    '<label class="a-photo" id="photo-card"><input type="file" accept="image/*" id="photo-input" class="a-visually-hidden">' +
-    boxIcon('photo', 'solid') + '<span class="a-column"><strong class="a-title-medium">Dodaj zdjęcie pola</strong>' +
-    '<span class="a-muted">Wybierz wyraźne zdjęcie z galerii urządzenia.</span><span class="a-row a-label a-green">' +
-    'Wybierz z galerii' + icon('right', 18) + '</span></span></label>' +
-    card('<div class="a-row">' + boxIcon('eco') + section('Informacje o polu') + '</div>' +
-      fieldInput('Nazwa pola', 'value="' + chosenField.name + '"') +
-      '<label class="a-input a-select"><span>Rodzaj uprawy</span>' + icon('eco', 20) +
-      '<select>' + cropOptions.map(crop => '<option' + (crop === chosenField.crop ? ' selected' : '') + '>' + crop + '</option>').join('') +
-      '</select>' + icon('down', 20) + '</label>' +
-      fieldInput('Całkowita powierzchnia pola (ha)', 'inputmode="decimal" value="' + chosenField.area + '"') +
-      fieldInput('Data zdjęcia', 'type="date" value="2026-11-15"') +
-      '<label class="a-input"><span>Notatki (opcjonalnie)</span><textarea rows="3"></textarea></label>',
-    'a-stack form-card');
+function photos() {
+  const journal = fieldPhotos.get(chosenField) || [];
+  const recent = journal[0];
+  const fieldIndex = fieldData.indexOf(chosenField);
+  const photoCard = recent
+    ? card('<div class="a-row a-spread a-label"><span class="a-muted">Zdjęcia: ' + journal.length +
+      '</span><span class="a-green">Ostatnie: ' + recent.date + '</span></div><div class="a-chip-scroll a-journal-strip">' +
+      '<button class="a-journal-add" type="button" data-action="photo-source">' + icon('photo', 26) + 'Zdjęcie</button>' +
+      journal.map((photo, index) => '<button class="a-journal-tile" type="button" data-action="view-photo" data-value="' +
+        index + '"><img src="' + photo.url + '" alt=""><small>' + photo.date + '</small></button>').join('') + '</div>', 'a-stack')
+    : '<button type="button" class="a-card a-card-button a-row a-photos-empty" data-action="photo-source">' +
+      boxIcon('camera', '', 22) + rowText('Dziennik zdjęć', 'Zrób zdjęcie przy każdym obchodzie: wschody, stan po zimie, chwasty, skutki zabiegu. Data zapisze się sama, a później łatwo porównasz pole w czasie.') + '</button>';
+
+  const details = [
+    () => '<div class="a-grid a-passport-actions">' +
+      button('Zaplanuj pracę', 'data-go="planning"', '', 'assignment') +
+      button('Zdjęcie', 'data-action="photo-source"', 'outlined', 'photo') + '</div>' +
+      photoCard + section('Podsumowanie pola') +
+      card('<div class="a-grid">' + miniValue('Powierzchnia', chosenField.area + ' ha') +
+        miniValue('Strefy', chosenField.zones) + '</div>') +
+      section('Aktywne prace') + (chosenField.work ? tasks.filter(task => task[0] === chosenField.name).map(workCard).join('') :
+        card(rowText('Wszystko pod kontrolą', 'Na tym polu nie ma aktywnych prac.'))),
+    () => section('Strefy i uprawy') +
+      card('<div class="a-zone-grid">' + Array.from({ length: chosenField.zones }, (_, index) =>
+        '<span class="a-label">Strefa ' + (index + 1) + '</span>').join('') +
+        '</div><p class="a-title-medium">Legenda upraw</p><p class="a-muted">' + chosenField.crop + '</p>', 'a-stack') + photoCard,
+    () => photoCard + section('Historia pola') +
+      card(rowText('Historia jest jeszcze pusta', 'Zakończone prace pojawią się w historii pola.'))
+  ];
+
+  return '<div class="a-hero a-passport-hero"><div class="a-row"><div class="a-column a-grow">' +
+    '<small>CYFROWY PASZPORT POLA</small><h3 class="a-headline-small">' + chosenField.name + '</h3><span>' +
+    chosenField.crop + ' · ' + chosenField.area + ' ha</span></div>' +
+    iconButton('Edytuj pole', 'edit', 'data-action="edit-field" data-value="' + fieldIndex + '"') +
+    iconButton('Więcej opcji', 'more', 'data-action="field-options"') + '</div>' +
+    (recent ? '<button type="button" class="a-hero-link a-row" data-action="view-photo" data-value="0"><img src="' +
+      recent.url + '" alt="">' + rowText('Ostatnie zdjęcie', recent.date) + icon('right') + '</button>' :
+      '<p>Dodaj pierwsze zdjęcie, aby zacząć historię tego pola.</p>') + '</div>' +
+    '<div class="a-grid three a-filter-chips">' +
+    ['Przegląd', 'Strefy', 'Historia'].map((name, index) => chip(name, 'passport-tab', index, index === passportTab)).join('') +
+    '</div>' + details[passportTab]() +
+    '<input type="file" accept="image/*" id="photo-input" hidden><input type="file" accept="image/*" capture="environment" id="camera-input" hidden>';
 }
 
 function measure() {
@@ -246,8 +315,8 @@ function measure() {
     button('Dodaj punkt w tym miejscu', 'data-action="add-point"', '', 'pin') +
     '<div class="a-grid">' + button('Moja lokalizacja', 'data-action="locate"', 'outlined', 'locate') +
     button('Wpisz punkt', 'data-action="manual-point"', 'outlined', 'pin') + '</div>' +
-    '<div class="a-grid">' + button('Cofnij', 'data-action="undo-point"', 'text') +
-    button('Wyczyść', 'data-action="clear-points"', 'text') + '</div></div>' +
+    '<div class="a-grid">' + button('Cofnij', 'id="undo-point" data-action="undo-point" disabled', 'text', 'undo') +
+    button('Wyczyść', 'id="clear-points" data-action="clear-points" disabled', 'text', 'delete') + '</div></div>' +
     '<span class="a-map-credit" id="map-credit">Mapa poglądowa</span></div>';
 }
 
@@ -278,13 +347,13 @@ function planning() {
   return '<div class="a-hero a-step-hero">' + stepProgress() +
     '<h3 class="a-headline-small">Krok 1 z 3 · Pole</h3>' +
     '<p>Wybierz pole, cel zabiegu i fazę rozwoju. AgroFlow przygotuje dalszy plan.</p></div>' +
-    card('<h3 class="a-title-medium">Wybierz zapisane pole</h3><div class="a-chip-scroll">' +
+    card('<h3 class="a-title-medium">Wybierz zapisane pole</h3><div class="a-chip-scroll a-field-picker">' +
       fieldData.map((field, index) => chip(field.name, 'select-field', index, chosenField === field)).join('') + '</div>' +
       '<div class="a-field-summary a-column"><div class="a-row a-spread">' +
       rowText(chosenField.name, '<small>' + chosenField.area + ' ha · ' + chosenField.zones + ' stref</small>') +
       '<small class="a-green">Strefy: ' + chosenField.zones + '/' + chosenField.zones + '</small></div>' +
       '<div class="a-row"><span class="a-crop-dot"></span><span class="a-grow">' + chosenField.crop +
-      '</span><small>' + chosenField.area + ' ha</small></div></div>' +
+      '</span><small>' + chosenField.area + ' ha</small></div></div><hr class="a-divider">' +
       '<h3 class="a-title-medium">Co chcesz zrobić?</h3><p class="a-muted">Wybierz cel, a aplikacja ustawi typ pracy i pokaże pasujące materiały z Twojego magazynu.</p>' +
       '<div class="a-goal-grid">' + goals.map(goal => chip(goal, 'goal', goal, chosenGoal === goal, true)).join('') + '</div>' +
       '<h3 class="a-title-medium">Faza rozwoju</h3><div class="a-chip-scroll a-phase-row">' +
@@ -399,11 +468,13 @@ function machineForm() {
 }
 
 function report() {
+  const photoCount = [...fieldPhotos.values()].reduce((total, photos) => total + photos.length, 0);
   const stats = [
     ['landscape', 'Powierzchnia gospodarstwa', '34 644,33 ha'], ['eco', 'Pola', '4'],
-    ['report', 'Analizy', '0'], ['checkCircle', 'Zakończone prace', '2 z 4']
+    ['photo', 'Zdjęcia', photoCount], ['checkCircle', 'Zakończone prace', '2 z 4']
   ];
   return '<div class="a-hero a-inset-hero report-hero"><span class="a-year">SEZON 2026</span>' +
+    '<p class="a-small">Sezon 2026 = zbiory 2026. Prace na uprawach ozimych od sierpnia 2025 liczą się do tego sezonu.</p>' +
     button('Eksportuj raport PDF', 'data-action="export"', 'lime', 'pdf') + '</div>' +
     card('<div class="a-row">' + boxIcon('farm') + '<h3 class="a-title-medium">Które pole zarabia?</h3></div>' +
       '<p class="a-muted">Wpisz plon i cenę przy polach — AgroFlow odejmie koszty materiałów i techniki i pokaże wynik każdego pola.</p>' +
@@ -425,17 +496,20 @@ function report() {
     'a-stack')).join('');
 }
 
-const views = { start, fields, analysis, measure, plan, planning, calendar, inventory, shopping, machines, report };
+const views = { start, fields, photos, measure, plan, planning, calendar, inventory, shopping, machines, report, 'field-editor': fieldEditor };
 const footers = {
-  analysis: () => button('Wyznacz granicę pola', 'data-go="measure"'),
-  measure: () => button('Zapisz granicę i powierzchnię', 'id="save-boundary" data-action="save-boundary" disabled'),
-  planning: () => button('Dalej', 'data-action="next-plan"')
+  measure: () => button('Zapisz granicę i powierzchnię', 'id="save-boundary" data-action="save-boundary" disabled', '', 'check'),
+  planning: () => button('Dalej', 'data-action="next-plan"'),
+  'field-editor': () => fieldDraft.step ? button('Zapisz pole', 'data-action="save-field"') :
+    button('Dalej: strefy pola', 'data-action="field-zones"' + (fieldDraftValid() ? '' : ' disabled'))
 };
 
 function navigate(to, back = false) {
   if (!Object.hasOwn(views, to) || to === current) return;
   if (!back) history.push(current);
   current = to;
+  clearTimeout(toastTimer);
+  $('app-toast').hidden = true;
   render();
 }
 
@@ -450,13 +524,11 @@ function render(preservePosition = false) {
   );
 
   closeOverlay(false);
-  $('app-header').innerHTML = boxIcon('eco', 'solid') + '<span class="a-grow a-title-large">AgroFlow</span>' +
-    iconButton('Powiadomienia', 'notifications', 'data-action="alerts"') +
-    iconButton('Ustawienia', 'settings', 'data-action="settings"');
   const topbar = $('app-topbar');
   topbar.hidden = !Object.hasOwn(titles, current);
+  const title = current === 'field-editor' && fieldDraft.field ? 'Edytuj pole' : titles[current];
   topbar.innerHTML = topbar.hidden ? '' : iconButton('Wróć', 'back', 'data-back') +
-    (titles[current] ? '<h2 class="a-title-large">' + titles[current] + '</h2>' : '');
+    (title ? '<h2 class="a-title-large">' + title + '</h2>' : '');
   screen.dataset.screen = current;
   screen.innerHTML = views[current]();
   screen.scrollTop = preservePosition ? previousScroll : 0;
@@ -465,44 +537,37 @@ function render(preservePosition = false) {
   bottom.hidden = !footers[current];
   bottom.innerHTML = footers[current]?.() || '';
   const navigation = $('bottom-nav');
-  navigation.hidden = !tabs.some(([id]) => id === current);
+  const mainTab = current === 'photos' ? 'fields' : current;
+  navigation.hidden = !tabs.some(([id]) => id === mainTab);
   navigation.innerHTML = navigation.hidden ? '' : tabs.map(([id, symbol, label]) =>
-    '<button type="button" data-go="' + id + '"' + (id === current ? ' aria-current="page"' : '') +
+    '<button type="button" data-go="' + id + '"' + (id === mainTab ? ' aria-current="page"' : '') +
     '><span>' + icon(symbol) + '</span>' + label + '</button>').join('');
 
-  const index = screens.findIndex(([id]) => id === current);
+  const showcase = current === 'field-editor' ? 'fields' : current;
+  const index = screens.findIndex(([id]) => id === showcase);
   const [ , label ] = screens[index];
-  const description = screenDescriptions[current];
+  const description = screenDescriptions[showcase];
   $('phone-location').textContent = label;
   $('screen-title').textContent = description.title;
   $('screen-description').textContent = description.description;
   $('screen-counter').textContent = String(index + 1).padStart(2, '0') + ' / ' + String(screens.length).padStart(2, '0');
   $('screen-menu').querySelectorAll('[data-go]').forEach(btn => {
-    const selected = btn.dataset.go === current;
+    const selected = btn.dataset.go === showcase;
     btn.classList.toggle('active', selected);
     btn.setAttribute('aria-pressed', selected);
   });
 
   if (current === 'measure') setupMap();
-  if (current === 'analysis') updatePhoto();
+  if (current === 'field-editor' && fieldDraft.step === 0) {
+    $('field-draft-name').value = fieldDraft.name;
+    $('field-draft-area').value = fieldDraft.area;
+    $('field-draft-notes').value = fieldDraft.notes;
+  }
   if (!preservePosition) return;
   screen.querySelectorAll('.a-chip-scroll, .a-week').forEach((row, index) => { row.scrollLeft = horizontalScroll[index] || 0; });
   const restored = [...screen.querySelectorAll('[data-action]')].find(btn =>
     btn.dataset.action === activeAction && btn.dataset.value === activeValue);
   restored?.focus({ preventScroll: true });
-}
-
-function updatePhoto() {
-  if (!photoUrl) return;
-  const preview = $('photo-card');
-  preview.classList.add('has-photo');
-  preview.querySelector('.a-icon-box')?.remove();
-  preview.querySelector('.a-column').innerHTML =
-    '<strong>Zdjęcie gotowe</strong><span class="a-change-photo">Zmień zdjęcie</span>';
-  const image = document.createElement('img');
-  image.alt = 'Wybrane zdjęcie pola';
-  image.src = photoUrl;
-  preview.append(image);
 }
 
 function toast(message) {
@@ -514,13 +579,14 @@ function toast(message) {
 }
 
 let overlayTrigger;
-function openOverlay(content) {
+function openOverlay(content, centered = false) {
   const overlay = $('app-overlays');
-  overlayTrigger = document.activeElement;
+  if (overlay.hidden) overlayTrigger = document.activeElement;
   overlay.hidden = false;
+  overlay.classList.toggle('centered', centered);
   overlay.innerHTML = '<button type="button" class="a-scrim" aria-label="Zamknij" data-action="dismiss-overlay"></button>' +
     '<section class="a-sheet a-stack" role="dialog" aria-modal="true" aria-labelledby="a-sheet-title" tabindex="-1">' +
-    '<div class="a-sheet-handle"><button type="button" data-action="dismiss-overlay" aria-label="Zamknij"></button></div>' + content + '</section>';
+    (centered ? '' : '<div class="a-sheet-handle"><button type="button" data-action="dismiss-overlay" aria-label="Zamknij"></button></div>') + content + '</section>';
   const sheet = overlay.querySelector('.a-sheet');
   sheet.querySelector('h3').id = 'a-sheet-title';
   sheet.focus();
@@ -529,6 +595,10 @@ function openOverlay(content) {
 function closeOverlay(restoreFocus = true) {
   const overlay = $('app-overlays');
   if (overlay.hidden) return;
+  if (pendingPhoto) {
+    URL.revokeObjectURL(pendingPhoto);
+    pendingPhoto = '';
+  }
   overlay.hidden = true;
   overlay.replaceChildren();
   if (restoreFocus) overlayTrigger?.focus({ preventScroll: true });
@@ -557,6 +627,9 @@ function refreshMap() {
   $('map-area').textContent = area < 10000 ? Math.round(area) + ' m²' :
     (area / 10000).toLocaleString('pl-PL', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' ha';
   $('save-boundary').disabled = area <= 0;
+  $('save-boundary').dataset.area = area / 10000;
+  $('undo-point').disabled = points.length === 0;
+  $('clear-points').disabled = points.length === 0;
 
   const backdrop = $('map-backdrop');
   backdrop.style.setProperty('--map-zoom', scale);
@@ -651,6 +724,10 @@ const actions = {
     if (name) closeOverlay();
     toast(name ? 'Zapis demonstracyjny: ' + name : 'Wpisz nazwę maszyny');
   },
+  'new-field': () => openFieldEditor(),
+  'sown': value => { fieldDraft.sown = value === 'yes'; render(true); },
+  'field-zones': () => { fieldDraft.step = 1; render(); },
+  'save-field': () => toast('Zapis pola dostępny w aplikacji Android'),
   'next-plan': () => toast(chosenGoal ? 'Kolejny krok dostępny w aplikacji' : 'Najpierw wybierz cel pracy'),
   'add-point': () => {
     points.push([...mapCenter]);
@@ -664,17 +741,60 @@ const actions = {
     refreshMap();
     placeMapTiles();
   },
-  'save-boundary': () => toast('Pomiar powierzchni dostępny w aplikacji Android'),
+  'save-boundary': (_value, target) => {
+    if (history.at(-1) !== 'field-editor') {
+      toast('Obliczono powierzchnię: ' + $('map-area').textContent);
+      return;
+    }
+    fieldDraft.area = Number(target.dataset.area).toLocaleString('pl-PL', { maximumFractionDigits: 4, useGrouping: false });
+    fieldDraft.measured = true;
+    navigate(history.pop(), true);
+  },
   'manual-point': () => toast('Ręczne wpisywanie punktów w aplikacji Android'),
   'locate': () => toast('Lokalizacja dostępna w aplikacji Android'),
   'fuel-price': () => toast('Ustaw cenę paliwa w aplikacji Android'),
-  'field-passport': value => toast('Paszport pola: ' + fieldData[value].name),
-  'edit-field': value => toast('Edytuj pole: ' + fieldData[value].name),
+  'field-passport': value => {
+    chosenField = fieldData[value];
+    passportTab = 0;
+    navigate('photos');
+  },
+  'passport-tab': value => { passportTab = Number(value); render(true); },
+  'field-options': () => openOverlay('<h3 class="a-headline-small">Więcej opcji</h3>' +
+    button('Usuń pole', 'data-action="delete-field" data-value="' + fieldData.indexOf(chosenField) + '"', 'outlined', 'delete')),
+  'edit-field': value => openFieldEditor(fieldData[value]),
   'delete-field': value => toast('Usuń pole: ' + fieldData[value].name),
   'add-material': () => toast('Podgląd: dodawanie materiału'),
   'material-edit': value => toast('Edytuj materiał: ' + materials[value][0]),
   'history': () => toast('Historia operacji magazynowych'),
   'export': () => toast('Eksport PDF dostępny w aplikacji Android'),
+  'photo-source': () => openOverlay('<h3 class="a-headline-small">Dodaj zdjęcie</h3>' +
+    '<p class="a-muted">Zdjęcie trafi do historii tego pola z datą wykonania.</p>' +
+    button('Zrób zdjęcie aparatem', 'data-action="pick-photo" data-value="camera-input"', 'a-source', 'camera') +
+    button('Wybierz z galerii', 'data-action="pick-photo" data-value="photo-input"', 'a-source', 'gallery')),
+  'pick-photo': value => $(value).click(),
+  'photo-zone': (_value, target) => selectSheetChip(target),
+  'save-photo': () => {
+    if (!pendingPhoto) return;
+    const journal = fieldPhotos.get(chosenField) || [];
+    journal.unshift({
+      url: pendingPhoto,
+      date: dateLabel.format(new Date()),
+      zone: $('app-overlays').querySelector('.a-chip.selected')?.dataset.value || 'Całe pole',
+      note: $('photo-note').value.trim()
+    });
+    fieldPhotos.set(chosenField, journal);
+    pendingPhoto = '';
+    render(true);
+    toast('Zdjęcie zapisane w dzienniku pola');
+  },
+  'view-photo': value => {
+    const photo = fieldPhotos.get(chosenField)?.[value];
+    if (!photo) return;
+    openOverlay('<h3 class="a-title-large">' + photo.date + '</h3><img class="a-dialog-photo" src="' + photo.url +
+      '" alt="Zdjęcie pola"><p class="a-muted">' + photo.zone + '</p><p id="photo-view-note"></p>' +
+      button('Zamknij', 'data-action="dismiss-overlay"', 'text'), true);
+    $('photo-view-note').textContent = photo.note;
+  },
   'harvest': () => toast('Wpisanie zbiorów dostępne w aplikacji Android'),
   'alerts': () => toast('Powiadomienia dostępne w aplikacji Android'),
   'settings': () => toast('Ustawienia dostępne w aplikacji Android')
@@ -684,15 +804,29 @@ document.addEventListener('click', event => {
   const target = event.target.closest('[data-open-screen], [data-back], [data-go], [data-action]');
   if (!target) return;
   if (target.hasAttribute('data-back')) {
+    if (current === 'field-editor' && fieldDraft.step === 1) {
+      fieldDraft.step = 0;
+      render();
+      return;
+    }
     navigate(history.pop() || 'start', true);
     return;
   }
   if (target.dataset.go || target.dataset.openScreen) {
     if (target.dataset.field !== undefined) chosenField = fieldData[target.dataset.field];
-    navigate(target.dataset.go || target.dataset.openScreen);
+    const destination = target.dataset.go || target.dataset.openScreen;
+    if (destination === 'photos') passportTab = 0;
+    navigate(destination);
+    if (destination === 'photos' && target.dataset.field !== undefined) actions['photo-source']();
     return;
   }
   actions[target.dataset.action]?.(target.dataset.value, target);
+});
+
+document.addEventListener('input', event => {
+  if (current !== 'field-editor' || !event.target.id.startsWith('field-draft-')) return;
+  fieldDraft[event.target.id.slice('field-draft-'.length)] = event.target.value;
+  $('app-bottom').querySelector('[data-action="field-zones"]').disabled = !fieldDraftValid();
 });
 
 document.addEventListener('change', event => {
@@ -701,11 +835,17 @@ document.addEventListener('change', event => {
     render(true);
     return;
   }
-  if (event.target.id !== 'photo-input' || !event.target.files[0]) return;
-  if (photoUrl) URL.revokeObjectURL(photoUrl);
-  photoUrl = URL.createObjectURL(event.target.files[0]);
-  $('photo-card').querySelector('img')?.remove();
-  updatePhoto();
+  if (!['photo-input', 'camera-input'].includes(event.target.id) || !event.target.files[0]) return;
+  pendingPhoto = URL.createObjectURL(event.target.files[0]);
+  event.target.value = '';
+  const zones = ['Całe pole', ...Array.from({ length: chosenField.zones }, (_, index) => 'Strefa ' + (index + 1))];
+  openOverlay('<h3 class="a-title-large">Nowe zdjęcie</h3><img class="a-dialog-photo" src="' + pendingPhoto +
+    '" alt="Podgląd zdjęcia">' + (chosenField.zones > 1 ?
+      '<p class="a-label">Gdzie zrobione?</p><div class="a-chip-scroll">' +
+      zones.map((zone, index) => chip(zone, 'photo-zone', zone, index === 0)).join('') + '</div>' : '') +
+    '<label class="a-input"><span>Notatka (opcjonalnie)</span><textarea id="photo-note" rows="2" maxlength="300"></textarea></label>' +
+    '<div class="a-row a-dialog-actions">' + button('Anuluj', 'data-action="dismiss-overlay"', 'text') +
+    button('Zapisz', 'data-action="save-photo"') + '</div>', true);
 });
 document.addEventListener('keydown', event => {
   const overlay = $('app-overlays');
@@ -724,7 +864,7 @@ document.addEventListener('keydown', event => {
   }
 });
 function stepScreen(offset) {
-  const index = screens.findIndex(([id]) => id === current);
+  const index = screens.findIndex(([id]) => id === (current === 'field-editor' ? 'fields' : current));
   navigate(screens[(index + offset + screens.length) % screens.length][0]);
 }
 $('back-screen').addEventListener('click', () => stepScreen(-1));
@@ -732,6 +872,11 @@ $('next-screen').addEventListener('click', () => stepScreen(1));
 
 $('screen-menu').innerHTML = screens.map(([id, name]) =>
   '<button type="button" data-go="' + id + '">' + name + '</button>').join('');
+$('app-header').innerHTML = '<img class="a-brand-mark" src="favicon.svg" alt="">' + '<span class="a-grow a-title-large">AgroFlow</span>' +
+  '<button class="a-icon-button a-theme-toggle" type="button" data-theme-toggle="app" aria-label="Włącz ciemny motyw"></button>' +
+  '<button class="a-icon-button a-notifications" type="button" data-action="alerts" aria-label="Powiadomienia (2)">' +
+  icon('notifications') + '<span class="a-alert-badge" aria-hidden="true">2</span></button>' +
+  iconButton('Ustawienia', 'settings', 'data-action="settings"');
 const phone = document.querySelector('.phone-screen');
 new ResizeObserver(([entry]) => {
   const scale = entry.contentRect.width / 360;
